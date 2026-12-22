@@ -3,7 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Brownies | Frontend Developer & Coding Tutor</title>
+  <meta name="theme-color" content="#f7f7f4" />
+  <title>Brownson Joy | Technology Professional</title>
+  <script>
+    (function () {
+      var theme = "light";
+      try {
+        var savedTheme = localStorage.getItem("portfolio-theme");
+        theme = savedTheme === "light" || savedTheme === "dark"
+          ? savedTheme
+          : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      } catch (error) {
+        console.error("Could not read the saved theme preference.", error);
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    }());
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,20 +33,17 @@
 <div class="scanlines" aria-hidden="true"></div>
 
 <!-- NAV -->
-<nav id="navbar">
+<nav id="navbar" aria-label="Main navigation">
   <div class="nav-inner">
     <div class="nav-logo">
       <span class="logo-bracket">[</span>brownies<span class="logo-cursor">_</span><span class="logo-bracket">]</span>
     </div>
-    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-      <i class="fa-solid fa-bars"></i>
-    </button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#about"><span class="nav-num">01.</span> about</a></li>
-      <li><a href="#client-work"><span class="nav-num">02.</span> client_work</a></li>
-      <li><a href="#projects"><span class="nav-num">03.</span> projects</a></li>
-      <li><a href="#practice"><span class="nav-num">04.</span> practice</a></li>
-      <li><a href="#services"><span class="nav-num">05.</span> services</a></li>
+      <li><a href="#expertise"><span class="nav-num">02.</span> expertise</a></li>
+      <li><a href="#client-work"><span class="nav-num">03.</span> work</a></li>
+      <li><a href="#experience"><span class="nav-num">04.</span> experience</a></li>
+      <li><a href="#resume"><span class="nav-num">05.</span> resume</a></li>
       <li><a href="#contact"><span class="nav-num">06.</span> contact</a></li>
       <li>
         <span class="status-badge">
@@ -39,6 +52,15 @@
         </span>
       </li>
     </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        <span class="sr-only">Toggle dark mode</span>
+      </button>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
   </div>
 </nav>
 
@@ -48,7 +70,7 @@
   <div class="hero-content">
 
     <div class="hero-left">
-      <div class="hero-tag">// frontend developer + coding tutor</div>
+      <div class="hero-tag">// software · security · education · data</div>
 
       <h1 class="hero-name">
         <span class="name-hi">Hello, World</span><br>
@@ -60,7 +82,7 @@
       </div>
 
       <p class="hero-desc">
-        Building fast, clean, and responsive web experiences.<br>
+        I build thoughtful web experiences, teach technology, and turn data into practical insight.<br>
         Based in <span class="accent">Lagos, Nigeria</span> — working globally.
       </p>
 
@@ -68,8 +90,8 @@
         <a href="#client-work" class="btn-primary">
           <i class="fa-solid fa-terminal"></i> view_my_work()
         </a>
-        <a href="assets/Brownson _ Joy_CV.pdf" class="btn-secondary" download>
-          <i class="fa-solid fa-download"></i> download_cv
+        <a href="#resume" class="btn-secondary">
+          <i class="fa-solid fa-file-lines"></i> explore_my_cv
         </a>
       </div>
 
@@ -96,9 +118,11 @@
   <span class="ck">name</span>: <span class="cs">"Brownson Joy"</span>,
   <span class="ck">alias</span>: <span class="cs">"Brownies"</span>,
   <span class="ck">role</span>: [
-    <span class="cs">"Frontend Developer"</span>,
-    <span class="cs">"Coding Tutor"</span>,
-    <span class="cs">"Security Enthusiast"</span>
+    <span class="cs">"Web Developer"</span>,
+    <span class="cs">"Technology Educator"</span>,
+    <span class="cs">"Data Analyst"</span>,
+    <span class="cs">"Excel Specialist"</span>,
+    <span class="cs">"Cybersecurity Learner"</span>
   ],
   <span class="ck">location</span>: <span class="cs">"Lagos, Nigeria"</span>,
   <span class="ck">available</span>: <span class="cb">true</span>,
@@ -124,16 +148,15 @@
   <div class="container">
     <div class="section-header">
       <span class="section-num">01</span>
-      <h2 class="section-title"><span class="comment">// </span>about_me</h2>
+      <h2 class="section-title">      <span class="comment">// </span>about_me</h2>
       <div class="section-line"></div>
     </div>
 
     <div class="about-grid">
       <div class="about-text">
         <p>
-          I'm <span class="accent">Brownies</span> — a frontend web developer and coding tutor based in
-          Lagos, Nigeria. I build clean, responsive interfaces and help other
-          developers level up their skills.
+          I'm <span class="accent">Brownson Joy</span> — a technology professional based in Lagos, Nigeria,
+          working across web development, coding instruction, cybersecurity learning, and data-focused work.
         </p>
         <p>
           I've been hacking on the web since I wrote my first HTML file and never
@@ -141,11 +164,11 @@
           making the web accessible to everyone.
         </p>
         <p>
-          When I'm not shipping code, I'm deep in cybersecurity labs on HackTheBox
+          When I'm not shipping code, I'm either practicing excel or deep in cybersecurity labs on HackTheBox
           and TryHackMe — breaking things so I can build them stronger.
         </p>
-        <a href="assets/Brownson_Joy_CV.pdf" class="btn-primary" download>
-          <i class="fa-solid fa-file-arrow-down"></i> download_cv
+        <a href="#resume" class="btn-primary">
+          <i class="fa-solid fa-file-lines"></i> explore_my_cv
         </a>
       </div>
 
@@ -169,8 +192,20 @@
           <div class="stack-items">
             <span><i class="fa-brands fa-python"></i> Python</span>
             <span><i class="fa-solid fa-database"></i> SQL</span>
+            <span><i class="fa-solid fa-chart-column"></i> Data Analysis</span>
+            <span><i class="fa-solid fa-table"></i> Microsoft Excel</span>
             <span><i class="fa-solid fa-brackets-curly"></i> JSON</span>
             <span><i class="fa-brands fa-nodeJs"></i> Node.js & Express</span>
+          </div>
+        </div>
+        <div class="stack-block">
+          <div class="stack-block-header">
+            <i class="fa-solid fa-shield-halved"></i> security_and_education {}
+          </div>
+          <div class="stack-items">
+            <span><i class="fa-solid fa-shield-halved"></i> Web Security</span>
+            <span><i class="fa-solid fa-graduation-cap"></i> Coding Instruction</span>
+            <span><i class="fa-solid fa-book-open"></i> Technology Education</span>
           </div>
         </div>
         <div class="stack-block">
@@ -191,27 +226,257 @@
   </div>
 </section>
 
+<!-- EXPERTISE -->
+<section id="expertise" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title"><span class="comment">// </span>areas_of_expertise</h2>
+      <div class="section-line"></div>
+    </div>
+    <p class="section-subtitle">Connected disciplines, brought together through technology and practical problem-solving.</p>
+    <div class="expertise-grid">
+      <article class="expertise-item">
+        <span class="expertise-index">01 / BUILD</span>
+        <i class="fa-solid fa-code" aria-hidden="true"></i>
+        <h3>Web Development</h3>
+        <p>Responsive interfaces and web applications, from accessible frontends to API-connected projects.</p>
+        <a href="#client-work">Explore selected work <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </article>
+      <article class="expertise-item">
+        <span class="expertise-index">02 / PROTECT</span>
+        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+        <h3>Cybersecurity</h3>
+        <p>Security learning through hands-on labs, with a focus on web vulnerabilities, Linux, and networking.</p>
+        <a href="#security">Explore security practice <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </article>
+      <article class="expertise-item">
+        <span class="expertise-index">03 / TEACH</span>
+        <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>
+        <h3>Technology Education</h3>
+        <p>Practical, project-based coding instruction that helps learners build confidence and useful skills.</p>
+        <a href="#services">Explore teaching services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </article>
+      <article class="expertise-item">
+        <span class="expertise-index">04 / UNDERSTAND</span>
+        <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+        <h3>Data Analysis</h3>
+        <p>Working with structured data and SQL to organise information and support clearer decisions.</p>
+        <a href="#skills">Explore technical skills <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </article>
+      <article class="expertise-item">
+        <span class="expertise-index">05 / ORGANISE</span>
+        <i class="fa-solid fa-table" aria-hidden="true"></i>
+        <h3>Microsoft Excel</h3>
+        <p>Spreadsheet-focused work for organising, reviewing, and communicating information with clarity.</p>
+        <a href="#skills">Explore technical skills <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- CLIENT WORK -->
 <section id="client-work" class="section">
   <div class="container">
     <div class="section-header">
-      <span class="section-num">02</span>
+      <span class="section-num">03</span>
       <h2 class="section-title"><span class="comment">// </span>client_work</h2>
       <div class="section-line"></div>
     </div>
 
-    <p class="section-subtitle">Real sites. Real clients. Live on the internet.</p>
+    <p class="section-subtitle">Professional contributions and client projects across web development.</p>
 
     <div class="project-grid">
 
-      <!-- CLIENT 1 -->
+      <article class="project-card featured-case-study" data-category="professional">
+        <div class="card-browser-bar">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-url">EGTAMS / guard tour management system</div>
+          <span class="case-study-badge">featured contribution</span>
+        </div>
+        <div class="case-study-body">
+          <div class="case-study-heading">
+            <div class="card-meta">
+              <span class="card-type"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> professional project contribution</span>
+            </div>
+            <h3>EGTAMS — Guard Tour Management System</h3>
+            <p>A web-based platform for managing security operations, guard patrol activities, checkpoints and reports.</p>
+            <div class="case-study-facts">
+              <span><strong>Client</strong> Proton Security Services</span>
+              <span><strong>Role</strong> Frontend Developer / Full-Stack Development Contributor</span>
+              <span><strong>Project type</strong> Professional project contribution</span>
+            </div>
+          </div>
+
+          <div class="case-study-technologies">
+            <h4>Technologies</h4>
+            <div class="card-tags">
+              <span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span>
+              <span>Node.js</span><span>Tailwind CSS</span><span>shadcn/ui</span><span>Zustand</span>
+              <span>Zod</span><span>REST APIs</span><span>Firebase</span><span>Neon (PostgreSQL)</span>
+              <span>Git</span><span>GitHub</span>
+            </div>
+          </div>
+
+          <div class="case-study-columns">
+            <section class="case-study-panel">
+              <h4>My contributions</h4>
+              <ul class="case-study-list">
+                <li>Set up and organised the frontend and backend project structures and helped establish the initial architecture and development setup.</li>
+                <li>Built the frontend application and worked on the dashboard, incidents, reports, tours and other application sections.</li>
+                <li>Connected frontend features to REST APIs; handled data fetching, pagination and the presentation of large report datasets.</li>
+                <li>Improved report generation, PDF exports, report tables and checkpoint compliance summaries.</li>
+                <li>Worked with Node.js on backend features, application data handling and the connection between frontend features and backend services.</li>
+                <li>Configured Firebase services and set up the Neon-hosted PostgreSQL database.</li>
+              </ul>
+            </section>
+            <section class="case-study-panel">
+              <h4>What I learned</h4>
+              <ul class="case-study-list">
+                <li>Working with an existing production-oriented codebase.</li>
+                <li>Understanding application architecture and established project conventions.</li>
+                <li>Debugging and resolving real-world development issues.</li>
+                <li>Managing Git branches, commits and collaborative development workflows.</li>
+                <li>Delivering changes to a shared staging environment.</li>
+              </ul>
+            </section>
+          </div>
+
+          <aside class="case-study-delivery">
+            <h4>Project delivery and teamwork</h4>
+            <p>Proton Security Services gave our team one month to deliver the initial application. We met that delivery target as a team, then continued making changes as new requirements and feedback came in. My work was part of that shared effort.</p>
+          </aside>
+
+          <section class="project-gallery" id="egtamsGallery" aria-labelledby="egtamsGalleryTitle">
+            <div class="project-gallery-heading">
+              <div>
+                <span class="detail-eyebrow">PROJECT GALLERY</span>
+                <h4 id="egtamsGalleryTitle">Screenshots</h4>
+              </div>
+              <p>Scroll inside a preview to inspect the full screenshot. Select an image to open a larger, scrollable view.</p>
+            </div>
+            <div class="gallery-grid">
+              <figure class="gallery-shot">
+                <div class="gallery-scroll-frame" tabindex="0" role="region" aria-label="Scrollable EGTAMS dashboard screenshot preview">
+                  <button class="gallery-image-button" type="button" data-lightbox-trigger data-lightbox-title="EGTAMS Dashboard" aria-label="Open the EGTAMS dashboard screenshot in a larger view">
+                    <img src="assets/egtams-Dashboard.png" alt="Original EGTAMS dashboard screenshot" loading="lazy" />
+                  </button>
+                </div>
+                <figcaption><h5>Dashboard</h5></figcaption>
+              </figure>
+              <figure class="gallery-shot">
+                <div class="gallery-scroll-frame" tabindex="0" role="region" aria-label="Scrollable EGTAMS incidents screenshot preview">
+                  <button class="gallery-image-button" type="button" data-lightbox-trigger data-lightbox-title="EGTAMS Incident Response" aria-label="Open the EGTAMS incident response screenshot in a larger view">
+                    <img src="assets/Egtams-Incident-response.png" alt="Original EGTAMS incident response screenshot" loading="lazy" />
+                  </button>
+                </div>
+                <figcaption><h5>Incidents</h5></figcaption>
+              </figure>
+              <figure class="gallery-shot">
+                <div class="gallery-scroll-frame" tabindex="0" role="region" aria-label="Scrollable EGTAMS reports screenshot preview">
+                  <button class="gallery-image-button" type="button" data-lightbox-trigger data-lightbox-title="EGTAMS Reports and Tour Completion" aria-label="Open the EGTAMS reports screenshot in a larger view">
+                    <img src="assets/egtams-Reports-page.png" alt="Original EGTAMS reports and tour completion screenshot" loading="lazy" />
+                  </button>
+                </div>
+                <figcaption><h5>Reports &amp; Tour Completion</h5></figcaption>
+              </figure>
+              <figure class="gallery-shot">
+                <div class="gallery-scroll-frame" tabindex="0" role="region" aria-label="Scrollable EGTAMS tours screenshot preview">
+                  <button class="gallery-image-button" type="button" data-lightbox-trigger data-lightbox-title="EGTAMS Tours" aria-label="Open the EGTAMS tours screenshot in a larger view">
+                    <img src="assets/egtams-tour-page.png" alt="Original EGTAMS tours page screenshot" loading="lazy" />
+                  </button>
+                </div>
+                <figcaption><h5>Tours</h5></figcaption>
+              </figure>
+              <figure class="gallery-shot">
+                <div class="gallery-scroll-frame" tabindex="0" role="region" aria-label="Scrollable EGTAMS patrol report PDF screenshot preview">
+                  <button class="gallery-image-button" type="button" data-lightbox-trigger data-lightbox-title="EGTAMS Patrol Report PDF" aria-label="Open the EGTAMS patrol report PDF screenshot in a larger view">
+                    <img src="assets/Screenshot pdf - egtams.png" alt="Original EGTAMS patrol report PDF screenshot" loading="lazy" />
+                  </button>
+                </div>
+                <figcaption><h5>Patrol Report PDF</h5></figcaption>
+              </figure>
+            </div>
+          </section>
+        </div>
+      </article>
+
+    
+  
+      <article class="project-card featured-case-study sbs-case-study" data-category="web">
+        <div class="card-browser-bar">
+          <div class="browser-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="browser-url">
+            <i class="fa-solid fa-lock"></i>
+            https://systemsbusinessschool.com/
+          </div>
+          <span class="live-badge"><span class="live-dot"></span>live</span>
+        </div>
+        <div class="case-study-body">
+          <div class="case-study-heading">
+            <div class="card-meta">
+              <span class="card-type"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> complete website development</span>
+              <span class="card-year">2026</span>
+            </div>
+            <h3>Systems Business School (SBS) Website</h3>
+            <p>A website for a computer training school in Alagomeji, Yaba, Lagos, showcasing its training programmes, services and online presence.</p>
+            <div class="case-study-facts">
+              <span><strong>Client</strong> Systems Business School</span>
+              <span><strong>Role</strong> Web Developer</span>
+            </div>
+          </div>
+
+          <div class="case-study-columns">
+            <section class="case-study-panel">
+              <h4>My contribution</h4>
+              <ul class="case-study-list">
+                <li>Designed and built the website from scratch, including its frontend pages, layouts, styling and functionality.</li>
+                <li>Worked on the site's structure and SEO to help search engines discover, understand and index its pages.</li>
+                <li>Worked on making the training programmes, services and school information clear to visitors.</li>
+              </ul>
+            </section>
+            <section class="case-study-panel">
+              <h4>Technologies</h4>
+              <div class="card-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+              <p class="case-study-note">These are the technologies already listed for this project in the portfolio.</p>
+            </section>
+          </div>
+
+          <section class="project-gallery" aria-labelledby="sbsGalleryTitle">
+            <div class="project-gallery-heading">
+              <div>
+                <span class="detail-eyebrow">PROJECT GALLERY</span>
+                <h4 id="sbsGalleryTitle">Website screenshot</h4>
+              </div>
+              <p>Scroll inside the preview to explore the full page, or open it in a larger view.</p>
+            </div>
+            <figure class="gallery-shot gallery-shot-wide">
+              <div class="gallery-scroll-frame" tabindex="0" role="region" aria-label="Scrollable Systems Business School website screenshot preview">
+                <button class="gallery-image-button" type="button" data-lightbox-trigger data-lightbox-title="Systems Business School Website" aria-label="Open the Systems Business School website screenshot in a larger view">
+                  <img src="assets/FireShot Capture 003 - Systems Business School (SBS) - Professional Training Lagos — Excel_ - [systemsbusinessschool.com].png" alt="Full-page screenshot of the Systems Business School website" loading="lazy" />
+                </button>
+              </div>
+              <figcaption><h5>Systems Business School homepage</h5><span>Full-page screenshot</span></figcaption>
+            </figure>
+          </div>
+          <div class="card-actions case-study-actions">
+            <a href="https://www.systemsbusinessschool.com/" target="_blank" rel="noopener noreferrer" class="btn-live">
+              <span class="live-dot"></span> visit_site
+            </a>
+          </div>
+        </div>
+      </article>
+
+
       <div class="project-card" data-category="web">
         <div class="card-browser-bar">
           <div class="browser-dots">
             <span></span><span></span><span></span>
           </div>
           <div class="browser-url">
-            <i class="fa-solid fa-lock" style="font-size:9px; color:#28c840"></i>
+            <i class="fa-solid fa-lock"></i>
             nadisbestcomputers.com
           </div>
           <span class="live-badge"><span class="live-dot"></span>live</span>
@@ -245,47 +510,6 @@
         </div>
       </div>
 
-      <!-- CLIENT 2 -->
-      <div class="project-card" data-category="web">
-        <div class="card-browser-bar">
-          <div class="browser-dots">
-            <span></span><span></span><span></span>
-          </div>
-          <div class="browser-url">
-            <i class="fa-solid fa-lock" style="font-size:9px; color:#28c840"></i>
-            https://systemsbusinessschool.com/
-          </div>
-          <span class="live-badge"><span class="live-dot"></span>live</span>
-        </div>
-        <div class="card-preview">
-          <img src="assets/FireShot Capture 003 - Systems Business School (SBS) - Professional Training Lagos — Excel_ - [systemsbusinessschool.com].png" alt="Systems Business School website preview" loading="lazy" />
-          <div class="card-overlay">
-            <a href="https://www.systemsbusinessschool.com/" target="_blank" class="overlay-visit">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> visit_site
-            </a>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="card-meta">
-            <span class="card-type"><i class="fa-solid fa-briefcase"></i> client project</span>
-            <span class="card-year">2026</span>
-          </div>
-          <h3 class="card-title">Systems Business School</h3>
-          <p class="card-desc">Modern, responsive website for a business school. Course listings, faculty profiles, and event calendar.</p>
-          <div class="card-tags">
-            <span>HTML</span><span>CSS</span><span>JavaScript</span>
-          </div>
-          <div class="card-actions">
-            <a href="https://www.systemsbusinessschool.com/" target="_blank" class="btn-live">
-              <span class="live-dot"></span> visit_site
-            </a>
-            <a href="https://github.com/brownsonjoy1811" target="_blank" class="btn-code">
-              <i class="fa-brands fa-github"></i> code
-            </a>
-          </div>
-        </div>
-      </div>
-
       <!-- PLACEHOLDER — add more client sites here -->
       <div class="project-card card-placeholder">
         <div class="placeholder-inner">
@@ -302,7 +526,7 @@
 <section id="projects" class="section">
   <div class="container">
     <div class="section-header">
-      <span class="section-num">03</span>
+      <span class="section-num">04</span>
       <h2 class="section-title"><span class="comment">// </span>personal_projects</h2>
       <div class="section-line"></div>
     </div>
@@ -359,9 +583,9 @@
         </div>
         <div class="card-preview no-img">
           <div class="preview-code-bg" style="font-size:10px;">
-            <span class="cv">theme</span>: <span class="cs">"dracula_hacker"</span>,<br>
+            <span class="cv">theme</span>: <span class="cs">"light_dark"</span>,<br>
             <span class="cv">fonts</span>: [<span class="cs">"JetBrains Mono"</span>],<br>
-            <span class="cv">vibe</span>: <span class="cs">"terminal_core"</span>,<br>
+            <span class="cv">vibe</span>: <span class="cs">"professional_developer"</span>,<br>
             <span class="cv">built_with</span>: <span class="cs">"HTML+CSS+JS"</span>,<br>
             <span class="cv">animations</span>: <span class="cb">true</span>,<br>
             <span class="cv">mobile_ready</span>: <span class="cb">true</span>
@@ -377,7 +601,7 @@
             <span class="card-type"><i class="fa-solid fa-user"></i> personal</span>
           </div>
           <h3 class="card-title">This Portfolio</h3>
-          <p class="card-desc">Custom-built developer portfolio with typing animation, live project cards, and hacker aesthetic.</p>
+          <p class="card-desc">Custom-built portfolio with theme switching, a typewriter introduction, responsive layouts, and project showcases.</p>
           <div class="card-tags">
             <span>HTML</span><span>CSS</span><span>JavaScript</span>
           </div>
@@ -389,7 +613,7 @@
         </div>
       </div>
 
-      <p>check github for more projects 👇🏻 <a href="https://github.com/brownsonjoy1811" target="_blank"  class="btn-code full-width">here</a> </p>
+      <p class="github-more">Find more projects on <a href="https://github.com/brownsonjoy1811" target="_blank" rel="noopener noreferrer" class="btn-code">GitHub</a>.</p>
 
     </div>
   </div>
@@ -399,7 +623,7 @@
 <section id="practice" class="section">
   <div class="container">
     <div class="section-header">
-      <span class="section-num">04</span>
+      <span class="section-num">05</span>
       <h2 class="section-title"><span class="comment">// </span>practice_work</h2>
       <div class="section-line"></div>
     </div>
@@ -430,9 +654,7 @@
           <div class="card-tags">
             <span>CSS</span><span>Animation</span><span>HTML</span>
           </div>
-          <a href="#" target="_blank" class="btn-code">
-            <i class="fa-solid fa-arrow-up-right-from-square"></i> view_pens
-          </a>
+          <span class="btn-code profile-unavailable"><i class="fa-solid fa-arrow-up-right-from-square"></i> profile link not provided</span>
         </div>
       </div>
 
@@ -458,7 +680,7 @@
 <section id="services" class="section">
   <div class="container">
     <div class="section-header">
-      <span class="section-num">05</span>
+      <span class="section-num">06</span>
       <h2 class="section-title"><span class="comment">// </span>services</h2>
       <div class="section-line"></div>
     </div>
@@ -523,6 +745,166 @@
   </div>
 </section>
 
+<!-- EXPERIENCE -->
+<section id="experience" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2 class="section-title"><span class="comment">// </span>experience_and_education</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="profile-details-grid">
+      <article class="profile-detail egtams-experience">
+        <div class="experience-heading">
+          <span class="detail-eyebrow">PROJECT-BASED DEVELOPMENT EXPERIENCE</span>
+          <span class="experience-type">Project-based · not permanent employment</span>
+        </div>
+        <h3>Frontend Developer / Full-Stack Development Contributor — EGTAMS Project</h3>
+        <p class="experience-client"><strong>Client:</strong> Proton Security Services</p>
+        <p class="experience-duration"><strong>Duration:</strong> Start date to be confirmed – Present</p>
+        <p>Contributed to the development and improvement of EGTAMS, a web-based security and guard-tour management application.</p>
+        <h4>Key responsibilities &amp; contributions</h4>
+        <ul class="experience-list">
+          <li>Set up and organised the frontend and backend project folders and helped establish the initial project architecture and development setup.</li>
+          <li>Built and improved frontend features for the dashboard, incidents, reports, tours and other application sections.</li>
+          <li>Worked with Node.js on backend development, APIs, application data handling and connections between frontend features and backend services.</li>
+          <li>Configured Firebase services and set up the Neon-hosted PostgreSQL database.</li>
+          <li>Improved report generation, PDF exports, report layouts, tables and checkpoint compliance summaries.</li>
+          <li>Implemented data fetching and pagination to support the retrieval and presentation of large datasets.</li>
+          <li>Worked with the team to meet Proton Security Services' one-month deadline for the initial application, then continued adapting the application to later requirements and feedback.</li>
+          <li>Used Git and GitHub for version control, branch management and delivering changes to the shared staging environment.</li>
+        </ul>
+        <h4>Technologies</h4>
+        <div class="card-tags experience-technologies">
+          <span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Node.js</span>
+          <span>Tailwind CSS</span><span>shadcn/ui</span><span>Zustand</span><span>Zod</span>
+          <span>Firebase</span><span>Neon (PostgreSQL)</span><span>REST APIs</span><span>Git</span><span>GitHub</span>
+        </div>
+      </article>
+      <article class="profile-detail">
+        <span class="detail-eyebrow">PROFESSIONAL EXPERIENCE</span>
+        <h3>Selected client work</h3>
+        <p>Client projects currently featured in this portfolio include Nadi's Best Computers (2025) and Systems Business School (2026).</p>
+        <p>Role details, responsibilities, and further work history can be added when supplied.</p>
+        <a href="#client-work" class="text-link">View project details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </article>
+      <article class="profile-detail">
+        <span class="detail-eyebrow">EDUCATION &amp; CERTIFICATIONS</span>
+        <h3>Academic and professional learning</h3>
+        <p>Education history and completed certifications have not yet been provided.</p>
+        <p>Details can be added here when available; no qualifications are assumed.</p>
+        <a href="#contact" class="text-link">Get in touch <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section skills-section">
+  <div class="container skills-inner">
+    <div>
+      <span class="detail-eyebrow">SKILLS &amp; TECHNOLOGIES</span>
+      <h2>Tools for building, teaching, and understanding technology.</h2>
+    </div>
+    <div class="skills-category-list" aria-label="Technical skills">
+      <div class="skill-category">
+        <h3>Frontend Development</h3>
+        <div class="skills-tags">
+          <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span>
+          <span>React</span><span>Next.js</span><span>Tailwind CSS</span><span>shadcn/ui</span><span>jQuery</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3>Backend Development</h3>
+        <div class="skills-tags">
+          <span>Node.js</span><span>REST APIs</span><span>Backend project structure and setup</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3>Database &amp; Services</h3>
+        <div class="skills-tags"><span>Firebase</span><span>Neon-hosted PostgreSQL</span></div>
+      </div>
+      <div class="skill-category">
+        <h3>State Management &amp; Validation</h3>
+        <div class="skills-tags"><span>Zustand</span><span>Zod</span></div>
+      </div>
+      <div class="skill-category">
+        <h3>Data &amp; Productivity</h3>
+        <div class="skills-tags">
+          <span>Data fetching</span><span>Pagination</span><span>Data presentation</span>
+          <span>Python</span><span>SQL</span><span>Data Analysis</span><span>Microsoft Excel</span><span>Express</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3>Security &amp; Systems</h3>
+        <div class="skills-tags"><span>Web Security</span><span>Linux</span><span>Networking</span></div>
+      </div>
+      <div class="skill-category">
+        <h3>Development Tools &amp; Collaboration</h3>
+        <div class="skills-tags">
+          <span>Git</span><span>GitHub</span><span>Branch management</span>
+          <span>Collaborative development workflows</span><span>Docker</span><span>Postman</span>
+          <span>CLI</span><span>Netlify &amp; Vercel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2 class="section-title"><span class="comment">// </span>cv_and_resume</h2>
+      <div class="section-line"></div>
+    </div>
+    <p class="section-subtitle">Download the CV currently available, or check back for career-specific versions.</p>
+    <div class="resume-grid">
+      <article class="resume-item resume-available">
+        <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+        <div>
+          <h3>Current CV</h3>
+          <p>Brownson Joy · PDF</p>
+        </div>
+        <a href="assets/Brownson _ Joy_CV.pdf" download class="btn-primary"><i class="fa-solid fa-download" aria-hidden="true"></i> Download CV</a>
+      </article>
+      <article class="resume-item">
+        <i class="fa-solid fa-code" aria-hidden="true"></i>
+        <div><h3>Web Development</h3></div>
+        <span class="coming-soon">Coming soon</span>
+      </article>
+      <article class="resume-item">
+        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+        <div><h3>Cybersecurity</h3></div>
+        <span class="coming-soon">Coming soon</span>
+      </article>
+      <article class="resume-item">
+        <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>
+        <div><h3>Technology Education</h3></div>
+        <span class="coming-soon">Coming soon</span>
+      </article>
+      <article class="resume-item">
+        <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+        <div><h3>Data &amp; Excel</h3></div>
+        <span class="coming-soon">Coming soon</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<dialog class="project-lightbox" id="projectLightbox" aria-labelledby="lightboxTitle">
+  <div class="lightbox-toolbar">
+    <h2 id="lightboxTitle">Project screenshot</h2>
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close enlarged screenshot">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+  </div>
+  <div class="lightbox-image-scroll" id="lightboxImageScroll" tabindex="0" role="region" aria-label="Scrollable enlarged project screenshot">
+    <img id="lightboxImage" alt="" />
+  </div>
+</dialog>
+
 <!-- CYBERSECURITY -->
 <section id="security" class="section">
   <div class="container">
@@ -577,7 +959,7 @@
 <section id="contact" class="section">
   <div class="container">
     <div class="section-header">
-      <span class="section-num">06</span>
+      <span class="section-num">09</span>
       <h2 class="section-title"><span class="comment">// </span>contact</h2>
       <div class="section-line"></div>
     </div>
@@ -658,6 +1040,6 @@
   <i class="fa-solid fa-chevron-up"></i>
 </button>
 
-<script src="script.js"></script>
+<script src="script.js" defer></script>
 </body>
 </html>
